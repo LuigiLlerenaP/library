@@ -1,1 +1,68 @@
 @import "tailwindcss";
+
+@theme {
+    --font-sans: "Inter", sans-serif;
+    --font-serif: "Merriweather", serif;
+    --font-mono: "Fira Code", "JetBrains Mono", monospace;
+    /* BM Plex Serif */
+}
+
+
+@layer utilities {
+
+    /* Texto resaltado simple con fallback */
+    .text-highlight-emerald {
+        @apply text-slate-800;
+        /* fallback para navegadores antiguos */
+        @apply bg-linear-to-r from-emerald-700 via-emerald-600 to-emerald-700 bg-clip-text text-transparent;
+    }
+
+    /* Título con gradiente - solo usar sobre fondos claros */
+    .heading-gradient {
+        @apply text-5xl font-black leading-tight tracking-tight md:text-6xl lg:text-7xl;
+        /* leading-tight en lugar de [1.03] */
+        @apply bg-linear-to-r from-emerald-700 via-emerald-600 to-emerald-700 bg-clip-text text-transparent;
+    }
+
+    /* Enlace con subrayado animado - mejor contraste */
+    .link-gradient {
+        @apply relative inline-flex py-1 text-sm font-medium tracking-wide text-slate-600 transition-colors duration-300 hover:text-slate-900;
+    }
+
+    .link-gradient::after {
+        content: '';
+        @apply absolute -bottom-0.5 left-0 h-px w-full origin-center scale-x-0 bg-linear-to-r from-transparent via-emerald-700 to-transparent transition-transform duration-300 ease-out;
+    }
+
+    .link-gradient:hover::after {
+        @apply scale-x-100;
+    }
+
+    /* Botón principal con efecto de clic */
+    .btn-emerald {
+        @apply inline-flex items-center gap-3 rounded-xl bg-linear-to-r from-emerald-700 via-emerald-600 to-emerald-700 px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-md shadow-emerald-700/20 transition-all duration-300 ease-out hover:scale-[1.02] hover:shadow-xl hover:shadow-emerald-700/30 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 active:scale-[0.98] transform-gpu;
+    }
+
+    .btn-arrow {
+        @apply h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5;
+    }
+
+    /* Fondo de cuadrícula con máscara - color ligeramente más visible */
+    .bg-grid-pattern {
+        background-image:
+            linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+            /* slate-200 para más contraste */
+            linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+        background-size: 4rem 4rem;
+        mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
+    }
+
+    .bg-fade-sky {
+        background-image: linear-gradient(to bottom, #f0f9ff, transparent);
+    }
+
+    .page-container {
+        @apply relative isolate flex min-h-screen flex-col overflow-x-hidden;
+    }
+}
